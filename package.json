@@ -1,6 +1,6 @@
 {
   "name": "@stephanluis/react-countdown-circle-timer-editable",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Editable React circle countdown using react-input-duration and react-countdown-circle-timer.",
   "type": "module",
   "main": "./index.js",
