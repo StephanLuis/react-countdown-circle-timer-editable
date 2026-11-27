@@ -1,0 +1,21 @@
+import type { ForwardRefExoticComponent, RefAttributes } from 'react';
+
+export interface EditableCircleCountdownHandle {
+    /** Start with the committed duration; throws if it is invalid or the input is not ready. */
+    start(): boolean;
+    /** Stop and keep the remaining duration. */
+    stop(): boolean;
+}
+
+export interface EditableCircleCountdownProps {
+    /** Initial duration in HH:mm:ss.SSS or D:HH:mm:ss.SSS format. */
+    initialValue?: string;
+    /** Circle color when the timer is not running. */
+    idleColor?: string;
+    onStart?: () => void;
+    onStop?: () => void;
+    onComplete?: () => void;
+}
+
+declare const EditableCircleCountdown: ForwardRefExoticComponent<EditableCircleCountdownProps & RefAttributes<EditableCircleCountdownHandle>>;
+export default EditableCircleCountdown;

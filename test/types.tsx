@@ -1,0 +1,9 @@
+import { createRef } from 'react';
+import EditableCircleCountdown, { type EditableCircleCountdownHandle } from '../index.js';
+
+const ref = createRef<EditableCircleCountdownHandle>();
+<EditableCircleCountdown ref={ref} initialValue="0:00:00:10.000" idleColor="#2196f3" onStart={() => {}} onStop={() => {}} onComplete={() => {}} />;
+ref.current?.start();
+ref.current?.stop();
+// @ts-expect-error Duration must be a string.
+<EditableCircleCountdown initialValue={10} />;
