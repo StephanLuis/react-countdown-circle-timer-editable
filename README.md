@@ -7,7 +7,7 @@ the remaining time; after completion it shows “Too late ...”. Applications p
 
 [Try the live demo](https://stephanluis.github.io/react-countdown-circle-timer-editable/)
 
-![Editable React circle countdown demo](https://raw.githubusercontent.com/StephanLuis/react-countdown-circle-timer-editable/main/Kooha-2026-11-27-11-48-17.gif)
+![Editable React circle countdown demo](https://raw.githubusercontent.com/StephanLuis/react-countdown-circle-timer-editable/main/Kooha-2026-11-27-17-06-06.gif)
 
 ## Installation
 
