@@ -13,7 +13,7 @@
   },
   "files": ["index.js", "index.d.ts", "duration.js", "README.md", "LICENSE"],
   "dependencies": {
-    "@stephanluis/react-input-duration": "^0.2.0",
+    "@stephanluis/react-input-duration": "^0.2.1",
     "react-countdown-circle-timer": "^3.2.1"
   },
   "peerDependencies": {

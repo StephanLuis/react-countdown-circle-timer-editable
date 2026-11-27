@@ -40,22 +40,10 @@ function Demo() {
         }, 0);
     }
 
-    // The currently published input-duration does not yet handle these keys.
-    function finishOnKey(event) {
-        const field = event.nativeEvent.composedPath()[0];
-        if (event.nativeEvent.isComposing || event.shiftKey || event.ctrlKey || event.altKey || event.metaKey
-            || !(field instanceof HTMLInputElement)) return;
-        if (event.key === 'Enter' || (event.key === 'Tab' && field.name === 'startMilliSecs')) {
-            event.preventDefault();
-            field.blur();
-        }
-    }
-
     return h(React.Fragment, null,
         h('div', {
             className: 'circle', ref: circle,
             onBlur: editing ? startOnBlur : undefined,
-            onKeyDownCapture: editing ? finishOnKey : undefined,
         },
             h(EditableCircleCountdown, {
                 ref: timer,

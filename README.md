@@ -61,4 +61,5 @@ This project is not affiliated with or endorsed by react-countdown-circle-timer.
 Run `npm install`, then `npm run demo`, and open the URL printed by Vite. Run `npm test` to check
 the integration and its TypeScript declarations. The demo starts on blur and lets you click the
 circle to edit. Enter from any field or forward Tab from the milliseconds field starts the
-countdown and leaves focus on the page; these interactions belong to the demo, not the control.
+countdown and leaves focus on the page. Keyboard handling is provided by input-duration; the demo
+starts the countdown when editing ends.
