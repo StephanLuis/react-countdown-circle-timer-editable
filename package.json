@@ -1,6 +1,6 @@
 {
   "name": "@stephanluis/react-countdown-circle-timer-editable",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Editable React circle countdown using react-input-duration and react-countdown-circle-timer.",
   "type": "module",
   "main": "./index.js",
@@ -11,7 +11,13 @@
       "import": "./index.js"
     }
   },
-  "files": ["index.js", "index.d.ts", "duration.js", "README.md", "LICENSE"],
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "duration.js",
+    "README.md",
+    "LICENSE"
+  ],
   "dependencies": {
     "@stephanluis/react-input-duration": "^0.2.1",
     "react-countdown-circle-timer": "^3.2.1"
@@ -34,7 +40,17 @@
     "build": "vite build --base=./",
     "demo": "vite --host 127.0.0.1"
   },
-  "keywords": ["react", "react-countdown-circle-timer", "countdown", "timer", "duration-input", "input-duration", "typescript"],
+  "keywords": [
+    "react",
+    "react-countdown-circle-timer",
+    "countdown",
+    "timer",
+    "duration-input",
+    "input-duration",
+    "typescript"
+  ],
   "license": "MIT",
-  "publishConfig": { "access": "public" }
+  "publishConfig": {
+    "access": "public"
+  }
 }
