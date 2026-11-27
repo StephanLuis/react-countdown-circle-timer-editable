@@ -5,6 +5,8 @@ export interface EditableCircleCountdownHandle {
     start(): boolean;
     /** Stop and keep the remaining duration. */
     stop(): boolean;
+    /** Show the editor after completion; returns false if it is already shown or running. */
+    edit(): boolean;
 }
 
 export interface EditableCircleCountdownProps {

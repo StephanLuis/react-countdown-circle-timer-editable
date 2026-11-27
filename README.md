@@ -2,7 +2,8 @@
 
 An independent integration of [`@stephanluis/react-input-duration`](https://www.npmjs.com/package/@stephanluis/react-input-duration)
 and [`react-countdown-circle-timer`](https://github.com/vydimitrov/react-countdown-circle-timer).
-The duration input sits inside an animated countdown circle. Applications provide their own buttons.
+The duration input sits inside an animated countdown circle. While running, the circle shows
+the remaining time; after completion it shows “Too late ...”. Applications provide their own buttons.
 
 [Try the live demo](https://stephanluis.github.io/react-countdown-circle-timer-editable/)
 
@@ -25,6 +26,7 @@ import EditableCircleCountdown from '@stephanluis/react-countdown-circle-timer-e
 function TimerExample() {
     const timer = useRef(null);
     const [running, setRunning] = useState(false);
+    const [completed, setCompleted] = useState(false);
     const [status, setStatus] = useState('Ready.');
 
     function start() {
@@ -37,11 +39,12 @@ function TimerExample() {
 
     return <>
         <EditableCircleCountdown ref={timer} initialValue="0:00:00:10.000"
-            onStart={() => { setRunning(true); setStatus('Countdown running.'); }}
+            onStart={() => { setCompleted(false); setRunning(true); setStatus('Countdown running.'); }}
             onStop={() => { setRunning(false); setStatus('Countdown stopped.'); }}
-            onComplete={() => { setRunning(false); setStatus('Countdown complete.'); }} />
-        <button type="button" onClick={running ? () => timer.current.stop() : start}>
-            {running ? 'Stop' : 'Start'}
+            onComplete={() => { setRunning(false); setCompleted(true); setStatus('Countdown complete.'); }} />
+        <button type="button" onClick={running ? () => timer.current.stop() : completed
+            ? () => { timer.current.edit(); setCompleted(false); setStatus('Ready.'); } : start}>
+            {running ? 'Stop' : completed ? 'Edit' : 'Start'}
         </button>
         <p role="status">{status}</p>
     </>;
@@ -54,6 +57,9 @@ or outside JavaScript's safe integer and date ranges. `stop()` preserves the rem
 for editing. Each method returns `true` when it acts and `false` if already in that state.
 `onStart`, `onStop`, and `onComplete` are React callbacks; stopping after the deadline calls
 `onComplete` instead of `onStop`. The input is disabled while running.
+After completion, call `edit()` to show the editor again; it returns `true` when the completion
+display is dismissed and `false` otherwise. Remaining time is displayed as total minutes and
+seconds, rounded up to the next second.
 Use `idleColor` to set the circle color when it is not running (default `#004777`).
 
 This project is not affiliated with or endorsed by react-countdown-circle-timer.
@@ -61,8 +67,9 @@ This project is not affiliated with or endorsed by react-countdown-circle-timer.
 ## Local demo
 
 Run `npm install`, then `npm run demo`, and open the URL printed by Vite. Run `npm test` to check
-the integration and its TypeScript declarations. The demo starts on blur and lets you click the
-circle to edit. Enter from any field or forward Tab from the milliseconds field starts the
+the integration and its TypeScript declarations. The demo initially shows the default time paused
+and lets you click the circle to edit. It starts on blur: Enter from any field or forward Tab from
+the milliseconds field starts the
 countdown and leaves focus on the page. Keyboard handling is provided by input-duration; the demo
 starts the countdown when editing ends.
 

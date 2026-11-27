@@ -13,14 +13,18 @@ const EditableCircleCountdown = forwardRef(function EditableCircleCountdown({
 }, ref) {
     const [value, setValue] = useState(initialValue);
     const [run, setRun] = useState(null);
+    const [finished, setFinished] = useState(null);
     const inputRef = useRef(null);
     const active = useRef(null);
+    const completed = useRef(null);
     const sequence = useRef(0);
 
     function complete(completedRun) {
         if (!completedRun || active.current !== completedRun) return;
         active.current = null;
+        completed.current = completedRun;
         setRun(null);
+        setFinished(completedRun);
         setValue(durationValue(0));
         onComplete?.();
     }
@@ -36,6 +40,8 @@ const EditableCircleCountdown = forwardRef(function EditableCircleCountdown({
             const total = durationInMilliseconds(element.value);
             const nextRun = { id: ++sequence.current, total, target: Date.now() + total };
             setValue(element.value);
+            completed.current = null;
+            setFinished(null);
             active.current = nextRun;
             setRun(nextRun);
             onStart?.();
@@ -55,25 +61,43 @@ const EditableCircleCountdown = forwardRef(function EditableCircleCountdown({
             onStop?.();
             return true;
         },
+        edit() {
+            if (!completed.current || active.current) return false;
+            completed.current = null;
+            setFinished(null);
+            return true;
+        },
     }));
 
+    const circleRun = run ?? finished;
     return h(CountdownCircleTimer, {
-        key: run?.id ?? 'idle',
+        key: run?.id ?? (finished ? `finished-${finished.id}` : 'idle'),
         isPlaying: run !== null,
-        duration: run ? run.total / 1000 : 1,
-        colors: run ? ['#004777', '#F7B801', '#A30000', '#A30000'] : idleColor,
-        colorsTime: run ? [run.total / 1000, run.total / 1000 * 5 / 7, run.total / 1000 * 2 / 7, 0] : undefined,
+        duration: circleRun ? circleRun.total / 1000 : 1,
+        initialRemainingTime: finished ? 0 : undefined,
+        colors: circleRun ? ['#004777', '#F7B801', '#A30000', '#A30000'] : idleColor,
+        colorsTime: circleRun ? [circleRun.total / 1000, circleRun.total / 1000 * 5 / 7, circleRun.total / 1000 * 2 / 7, 0] : undefined,
         size: 300,
         strokeWidth: 12,
         onComplete: () => complete(run),
-    }, ({ elapsedTime }) => h(InputDuration, {
-        ref: inputRef,
-        value: run ? durationValue(Math.max(0, Math.ceil(run.total - elapsedTime * 1000))) : value,
-        onChange: setValue,
-        showDays: true,
-        disabled: run !== null,
-        'aria-label': run === null ? 'Set duration' : 'Time remaining',
-    }));
+    }, ({ elapsedTime }) => {
+        const remaining = run ? Math.ceil(Math.max(0, run.total - elapsedTime * 1000) / 1000) : 0;
+        return h(React.Fragment, null,
+            h('div', { style: { display: circleRun ? 'none' : undefined } },
+                h(InputDuration, {
+                    ref: inputRef,
+                    value: run ? durationValue(Math.max(0, Math.ceil(run.total - elapsedTime * 1000))) : value,
+                    onChange: setValue,
+                    showDays: true,
+                    disabled: run !== null,
+                    'aria-label': run === null ? 'Set duration' : 'Time remaining',
+                })),
+            run && h('div', { role: 'timer', 'aria-label': 'Time remaining', style: { display: 'flex', flexDirection: 'column', alignItems: 'center', color: '#333', fontSize: 12, fontWeight: 300, lineHeight: 1.3 } },
+                h('span', null, 'Remaining'),
+                h('span', { style: { color: '#004777', fontSize: 24, lineHeight: 1.2, fontVariantNumeric: 'tabular-nums' } },
+                    `${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, '0')}`)),
+            finished && h('div', { style: { color: '#a30000', fontSize: 14 } }, 'Too late ...'));
+    });
 });
 
 export default EditableCircleCountdown;

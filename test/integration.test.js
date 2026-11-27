@@ -58,12 +58,16 @@ test('starts and stops without built-in buttons and rejects zero', async () => {
     const running = container.querySelector('input-duration');
     assert.equal(running.disabled, true);
     assert.match(running.value, /^0:00:00:01\.\d{3}$/);
+    assert.equal(running.parentElement.style.display, 'none');
+    assert.match(container.querySelector('[role=timer]').textContent, /^Remaining0:0[12]$/);
+    assert.equal(ref.current.edit(), false);
     await act(async () => {
         assert.equal(ref.current.stop(), true);
         assert.equal(ref.current.stop(), false);
     });
     const stopped = container.querySelector('input-duration');
     assert.equal(stopped.disabled, false);
+    assert.notEqual(stopped.parentElement.style.display, 'none');
     assert.match(stopped.value, /^0:00:00:01\.\d{3}$/);
     await act(async () => { assert.equal(ref.current.start(), true); });
     await act(async () => { assert.equal(ref.current.stop(), true); });
@@ -73,7 +77,7 @@ test('starts and stops without built-in buttons and rejects zero', async () => {
     assert.deepEqual(events, ['start', 'stop', 'start', 'stop']);
 });
 
-test('completes once and re-enables editing', async () => {
+test('shows completion once and restores the editor on request', async () => {
     let completed = 0;
     const ref = React.createRef();
     await act(async () => root.render(React.createElement(EditableCircleCountdown, {
@@ -89,6 +93,12 @@ test('completes once and re-enables editing', async () => {
     assert.equal(completed, 1);
     assert.equal(ref.current.stop(), false);
     assert.equal(container.querySelector('input-duration').disabled, false);
+    assert.equal(container.querySelector('input-duration').parentElement.style.display, 'none');
+    assert.match(container.textContent, /Too late \.\.\./);
+    await act(async () => { assert.equal(ref.current.edit(), true); });
+    assert.notEqual(container.querySelector('input-duration').parentElement.style.display, 'none');
+    assert.doesNotMatch(container.textContent, /Too late \.\.\./);
+    assert.equal(ref.current.edit(), false);
 });
 
 test('stopping after the deadline calls onComplete, not onStop', async () => {
@@ -112,4 +122,21 @@ test('stopping after the deadline calls onComplete, not onStop', async () => {
     }
     await waitForInput('0:00:00:00.000');
     assert.deepEqual(events, ['complete']);
+});
+
+test('onComplete can immediately request the editor', async () => {
+    const ref = React.createRef();
+    let result;
+    await act(async () => root.render(React.createElement(EditableCircleCountdown, {
+        key: 'edit-on-complete', ref, initialValue: '0:00:00:00.100',
+        onComplete: () => { result = ref.current.edit(); },
+    })));
+    await waitForInput('0:00:00:00.100');
+    await act(async () => ref.current.start());
+    for (let i = 0; i < 25 && result === undefined; i++) {
+        await act(async () => { await new Promise(resolve => setTimeout(resolve, 20)); });
+    }
+    await waitForInput('0:00:00:00.000');
+    assert.equal(result, true);
+    assert.notEqual(container.querySelector('input-duration').parentElement.style.display, 'none');
 });
