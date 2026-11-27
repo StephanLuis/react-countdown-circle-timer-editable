@@ -15,7 +15,7 @@ function Demo() {
     const [status, setStatus] = React.useState('Ready. Click the circle to edit and start.');
 
     React.useEffect(() => {
-        if (editing) circle.current.querySelector('input-duration')?.shadowRoot?.querySelector('input')?.focus();
+        if (editing) circle.current.querySelector('input-duration')?.shadowRoot?.querySelector('input[name="startMinutes"]')?.focus();
     }, [editing]);
 
     function edit() {
@@ -51,7 +51,12 @@ function Demo() {
         },
             h(EditableCircleCountdown, {
                 ref: timer,
-                initialValue: `0:00:00:${String(initialSeconds).padStart(2, '0')}.000`,
+                initialValue: `00:00:${String(initialSeconds).padStart(2, '0')}.000`,
+                showDays: false,
+                noHours: true,
+                noMicroseconds: true,
+                minutesDivider: 'm',
+                secondsDivider: 's',
                 idleColor: editing ? '#2196f3' : '#004777',
                 onStart: () => { setRunning(true); setStatus('Countdown running. Click the circle to edit the remaining time.'); },
                 onStop: () => setRunning(false),

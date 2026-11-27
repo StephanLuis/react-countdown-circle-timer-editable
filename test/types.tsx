@@ -3,6 +3,7 @@ import EditableCircleCountdown, { type EditableCircleCountdownHandle } from '../
 
 const ref = createRef<EditableCircleCountdownHandle>();
 <EditableCircleCountdown ref={ref} initialValue="0:00:00:10.000" idleColor="#2196f3" onStart={() => {}} onStop={() => {}} onComplete={() => {}} />;
+<EditableCircleCountdown showDays={false} noHours noMicroseconds minutesDivider="m" secondsDivider="s" />;
 ref.current?.start();
 ref.current?.stop();
 ref.current?.edit();

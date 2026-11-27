@@ -9,6 +9,7 @@
         main { max-width: 650px; margin: auto; padding: 32px; border-radius: 16px; background: white; }
         .circle { position: relative; width: 300px; max-width: 100%; }
         .initial input-duration { visibility: hidden; }
+        .circle input-duration[no-microseconds]::part(divider-seconds-milliseconds) { display: inline !important; }
         .initial-remaining { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; color: #333; font-size: 12px; font-weight: 300; line-height: 1.3; }
         .initial-time { color: #004777; font-size: 24px; line-height: 1.2; font-variant-numeric: tabular-nums; }
         .edit-circle { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
@@ -20,10 +21,13 @@
 <body>
     <main>
         <h1>React-Countdown-Circle-Timer-Editable Demo</h1>
-        <p>Click the circle to edit the duration. Move focus away, press Enter, or press Tab from milliseconds to start the countdown.</p>
+        <p>Click the circle to edit the minutes and seconds. Move focus away, press Enter, or press Tab from seconds to start the countdown.</p>
         <div id="app"></div>
         <h2>Demo code</h2>
-        <p>The editable countdown control does not include any buttons. The demo supplies the click-to-edit interaction and starts on blur, Enter, or Tab from milliseconds:</p>
+        <p>The editable countdown control does not include any buttons. The demo supplies the click-to-edit interaction and starts on blur, Enter, or Tab from seconds. It also uses CSS to show the seconds divider as a suffix when milliseconds are hidden:</p>
+        <pre><code>.circle input-duration[no-microseconds]::part(divider-seconds-milliseconds) {
+    display: inline !important;
+}</code></pre>
         <pre><code id="demo-source"></code></pre>
     </main>
     <script type="module" src="/demo.js"></script>

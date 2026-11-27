@@ -9,7 +9,9 @@ const { CountdownCircleTimer } = circleTimerModule.CountdownCircleTimer
     ? circleTimerModule : Reflect.get(circleTimerModule, 'default');
 
 const EditableCircleCountdown = forwardRef(function EditableCircleCountdown({
-    initialValue = '0:00:00:10.000', idleColor = '#004777', onStart, onStop, onComplete,
+    initialValue = '0:00:00:10.000', idleColor = '#004777',
+    showDays = true, noHours = false, noMicroseconds = false,
+    minutesDivider, secondsDivider, onStart, onStop, onComplete,
 }, ref) {
     const [value, setValue] = useState(initialValue);
     const [run, setRun] = useState(null);
@@ -57,7 +59,7 @@ const EditableCircleCountdown = forwardRef(function EditableCircleCountdown({
             }
             active.current = null;
             setRun(null);
-            setValue(durationValue(remaining));
+            setValue(durationValue(noMicroseconds ? Math.ceil(remaining / 1000) * 1000 : remaining));
             onStop?.();
             return true;
         },
@@ -88,7 +90,11 @@ const EditableCircleCountdown = forwardRef(function EditableCircleCountdown({
                     ref: inputRef,
                     value: run ? durationValue(Math.max(0, Math.ceil(run.total - elapsedTime * 1000))) : value,
                     onChange: setValue,
-                    showDays: true,
+                    showDays,
+                    noHours,
+                    noMicroseconds,
+                    minutesDivider,
+                    secondsDivider,
                     disabled: run !== null,
                     'aria-label': run === null ? 'Set duration' : 'Time remaining',
                 })),

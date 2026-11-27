@@ -14,6 +14,16 @@ export interface EditableCircleCountdownProps {
     initialValue?: string;
     /** Circle color when the timer is not running. */
     idleColor?: string;
+    /** Show the days field (default true). */
+    showDays?: boolean;
+    /** Hide the hours field. */
+    noHours?: boolean;
+    /** Hide milliseconds and round stopped time up to a whole second. */
+    noMicroseconds?: boolean;
+    /** Text between the minutes and the next visible field. */
+    minutesDivider?: string;
+    /** Text between seconds and milliseconds. */
+    secondsDivider?: string;
     onStart?: () => void;
     onStop?: () => void;
     onComplete?: () => void;

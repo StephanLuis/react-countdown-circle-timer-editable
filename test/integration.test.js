@@ -140,3 +140,28 @@ test('onComplete can immediately request the editor', async () => {
     assert.equal(result, true);
     assert.notEqual(container.querySelector('input-duration').parentElement.style.display, 'none');
 });
+
+test('minutes-and-seconds editor rounds stopped time to visible precision', async () => {
+    const ref = React.createRef();
+    await act(async () => root.render(React.createElement(EditableCircleCountdown, {
+        key: 'minutes-seconds', ref, initialValue: '00:00:10.000',
+        showDays: false, noHours: true, noMicroseconds: true, minutesDivider: 'm', secondsDivider: 's',
+    })));
+    const input = await waitForInput('00:00:10.000');
+    const fields = [...input.shadowRoot.querySelectorAll('.timeCase input')]
+        .filter(field => field.style.display !== 'none');
+    assert.deepEqual(fields.map(field => field.name), ['startMinutes', 'startSeconds']);
+    assert.equal(input.shadowRoot.querySelector('.bds-m').textContent, 'm');
+    assert.equal(input.shadowRoot.querySelector('.bds-s').textContent, 's');
+    const now = Date.now;
+    try {
+        const start = now();
+        Date.now = () => start;
+        await act(async () => { assert.equal(ref.current.start(), true); });
+        Date.now = () => start + 1900;
+        await act(async () => { assert.equal(ref.current.stop(), true); });
+    } finally {
+        Date.now = now;
+    }
+    await waitForInput('00:00:09.000');
+});

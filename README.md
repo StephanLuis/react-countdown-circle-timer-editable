@@ -61,6 +61,12 @@ After completion, call `edit()` to show the editor again; it returns `true` when
 display is dismissed and `false` otherwise. Remaining time is displayed as total minutes and
 seconds, rounded up to the next second.
 Use `idleColor` to set the circle color when it is not running (default `#004777`).
+Set `showDays={false}`, `noHours`, and `noMicroseconds` to display only minutes and seconds.
+When `noMicroseconds` is enabled, stopping rounds the remaining time up to a whole second so
+the editable value matches the countdown display. Hidden fields otherwise retain their values.
+`minutesDivider` and `secondsDivider` customize the input's separators. Like input-duration,
+the seconds divider is normally hidden when milliseconds are hidden; the demo uses CSS to show
+it as an `s` suffix.
 
 This project is not affiliated with or endorsed by react-countdown-circle-timer.
 
@@ -68,9 +74,8 @@ This project is not affiliated with or endorsed by react-countdown-circle-timer.
 
 Run `npm install`, then `npm run demo`, and open the URL printed by Vite. Run `npm test` to check
 the integration and its TypeScript declarations. The demo initially shows the default time paused
-and lets you click the circle to edit. It starts on blur: Enter from any field or forward Tab from
-the milliseconds field starts the
-countdown and leaves focus on the page. Keyboard handling is provided by input-duration; the demo
+and lets you click the circle to edit minutes and seconds. It starts on blur: Enter from either
+field or forward Tab from seconds starts the countdown and leaves focus on the page. Keyboard handling is provided by input-duration; the demo
 starts the countdown when editing ends.
 
 The GitHub Pages workflow builds and deploys the demo when changes are pushed to `main`.
