@@ -4,6 +4,8 @@ An independent integration of [`@stephanluis/react-input-duration`](https://www.
 and [`react-countdown-circle-timer`](https://github.com/vydimitrov/react-countdown-circle-timer).
 The duration input sits inside an animated countdown circle. Applications provide their own buttons.
 
+[Try the live demo](https://stephanluis.github.io/react-countdown-circle-timer-editable/)
+
 ![Editable React circle countdown demo](https://raw.githubusercontent.com/StephanLuis/react-countdown-circle-timer-editable/main/Kooha-2026-11-27-11-48-17.gif)
 
 ## Installation
@@ -63,3 +65,5 @@ the integration and its TypeScript declarations. The demo starts on blur and let
 circle to edit. Enter from any field or forward Tab from the milliseconds field starts the
 countdown and leaves focus on the page. Keyboard handling is provided by input-duration; the demo
 starts the countdown when editing ends.
+
+The GitHub Pages workflow builds and deploys the demo when changes are pushed to `main`.
