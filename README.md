@@ -4,6 +4,8 @@ An independent integration of [`@stephanluis/react-input-duration`](https://www.
 and [`react-countdown-circle-timer`](https://github.com/vydimitrov/react-countdown-circle-timer).
 The duration input sits inside an animated countdown circle. Applications provide their own buttons.
 
+![Editable React circle countdown demo](https://raw.githubusercontent.com/StephanLuis/react-countdown-circle-timer-editable/main/Kooha-2026-11-27-11-48-17.gif)
+
 ## Installation
 
 ```sh
