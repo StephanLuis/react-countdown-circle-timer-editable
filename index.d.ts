@@ -1,4 +1,16 @@
 import type { ForwardRefExoticComponent, RefAttributes } from 'react';
+import type { InputDurationProps } from '@stephanluis/react-input-duration';
+import type { Props as CountdownCircleTimerProps } from 'react-countdown-circle-timer';
+
+type CircleColors =
+    | { colors?: never; colorsTime?: never }
+    | Pick<Extract<CountdownCircleTimerProps, { colors: string }>, 'colors' | 'colorsTime'>
+    | Pick<Extract<CountdownCircleTimerProps, { colors: string[] }>, 'colors' | 'colorsTime'>;
+
+export type EditableCircleTimerProps = Omit<CountdownCircleTimerProps,
+    'duration' | 'initialRemainingTime' | 'isPlaying' | 'onComplete' | 'colors' | 'colorsTime'> & CircleColors;
+
+export type EditableInputProps = Omit<InputDurationProps, 'value' | 'defaultValue' | 'children'>;
 
 export interface EditableCircleCountdownHandle {
     /** Start with the committed duration; throws if it is invalid or the input is not ready. */
@@ -24,6 +36,10 @@ export interface EditableCircleCountdownProps {
     minutesDivider?: string;
     /** Text between seconds and milliseconds. */
     secondsDivider?: string;
+    /** Props forwarded to the duration input, except its managed value. */
+    inputProps?: EditableInputProps;
+    /** Timer appearance, update callback, and custom running/completed renderer. */
+    circleProps?: EditableCircleTimerProps;
     onStart?: () => void;
     onStop?: () => void;
     onComplete?: () => void;

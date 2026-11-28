@@ -1,4 +1,4 @@
-# Editable React circle countdown
+# React-Countdown-Circle-Timer-Editable
 
 An independent integration of [`@stephanluis/react-input-duration`](https://www.npmjs.com/package/@stephanluis/react-input-duration)
 and [`react-countdown-circle-timer`](https://github.com/vydimitrov/react-countdown-circle-timer).
@@ -67,6 +67,39 @@ the editable value matches the countdown display. Hidden fields otherwise retain
 `minutesDivider` and `secondsDivider` customize the input's separators. Like input-duration,
 the seconds divider is normally hidden when milliseconds are hidden; the demo uses CSS to show
 it as an `s` suffix.
+
+### Customizing the input and circle
+
+Pass options for the underlying components through `inputProps` and `circleProps`:
+
+```jsx
+<EditableCircleCountdown
+    initialValue="00:00:10.000"
+    inputProps={{ name: 'duration', tabThrough: true, onChange: value => console.log(value) }}
+    circleProps={{
+        size: 220,
+        colors: '#004777',
+        children: ({ remainingTime, color }) => (
+            <span style={{ color }}>{remainingTime > 0 ? `${remainingTime}s` : 'Done'}</span>
+        ),
+    }}
+/>
+```
+
+`inputProps` accepts the React input-duration props, including visibility, separators, HTML
+attributes, and `onChange`. The integration manages `value` and `defaultValue`; use
+`initialValue` to set the initial duration. Its own existing top-level input options take
+precedence over the corresponding `inputProps`. The input is always disabled while running;
+`inputProps.disabled` can also disable it while idle.
+
+`circleProps` accepts the countdown timer's appearance options and `onUpdate`. Its `children`
+render function receives the original timer's `remainingTime`, `elapsedTime`, and `color` while
+running or completed; the editor remains visible when idle. Without it, the default running and
+completion displays are used. The integration manages `duration`, `initialRemainingTime`,
+`isPlaying`, and `onComplete`, so those cannot be overridden through `circleProps`. Use the
+integration's `onComplete` callback instead; automatic repeats are not supported. Custom
+`colors` apply while running and completed; `idleColor` controls the idle circle. For an array
+of colors, supply `colorsTime` as required by the original timer.
 
 This project is not affiliated with or endorsed by react-countdown-circle-timer.
 

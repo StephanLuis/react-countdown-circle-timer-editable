@@ -10,8 +10,9 @@
         .circle { position: relative; width: 300px; max-width: 100%; }
         .initial input-duration { visibility: hidden; }
         .circle input-duration[no-microseconds]::part(divider-seconds-milliseconds) { display: inline !important; }
-        .initial-remaining { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; color: #333; font-size: 12px; font-weight: 300; line-height: 1.3; }
-        .initial-time { color: #004777; font-size: 24px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+        .remaining-display { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; color: #333; font-size: 12px; font-weight: 300; line-height: 1.3; }
+        .remaining-time { color: #004777; font-size: 24px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+        .completed-display { color: #a30000; font-size: 14px; }
         .edit-circle { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
         .edit-circle:focus-visible { outline: 3px solid #2563a6; outline-offset: 3px; }
         p { line-height: 1.5; }
@@ -24,7 +25,7 @@
         <p>Click the circle to edit the minutes and seconds. Move focus away, press Enter, or press Tab from seconds to start the countdown.</p>
         <div id="app"></div>
         <h2>Demo code</h2>
-        <p>The editable countdown control does not include any buttons. The demo supplies the click-to-edit interaction and starts on blur, Enter, or Tab from seconds. It also uses CSS to show the seconds divider as a suffix when milliseconds are hidden:</p>
+        <p>The demo uses inputProps to configure the input and circleProps to render the countdown and completion text. It supplies the click-to-edit interaction and starts on blur, Enter, or Tab from seconds. It also uses CSS to show the seconds divider as a suffix when milliseconds are hidden:</p>
         <pre><code>.circle input-duration[no-microseconds]::part(divider-seconds-milliseconds) {
     display: inline !important;
 }</code></pre>

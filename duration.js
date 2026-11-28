@@ -1,11 +1,11 @@
-export function durationInMilliseconds(value) {
-    const match = /^(?:(\d+):)?(\d{2}):([0-5]\d):([0-5]\d)\.(\d{3})$/.exec(value);
-    if (!match || (match[1] !== undefined && Number(match[2]) > 23)) {
-        throw new Error('Enter a complete duration.');
+export function countdownMilliseconds(element) {
+    let total;
+    try {
+        total = element.valueAsMilliseconds;
+    } catch (error) {
+        if (!(error instanceof RangeError)) throw error;
+        throw new Error('Enter a duration greater than zero and within the supported date range.');
     }
-    const [, days = '0', hours, minutes, seconds, milliseconds] = match;
-    const total = (((Number(days) * 24 + Number(hours)) * 60 + Number(minutes)) * 60 + Number(seconds)) * 1000
-        + Number(milliseconds);
     if (!Number.isSafeInteger(total) || total <= 0 || !Number.isFinite(new Date(Date.now() + total).getTime())) {
         throw new Error('Enter a duration greater than zero and within the supported date range.');
     }

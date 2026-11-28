@@ -19,7 +19,7 @@
     "LICENSE"
   ],
   "dependencies": {
-    "@stephanluis/react-input-duration": "^0.2.1",
+    "@stephanluis/react-input-duration": "^0.3.0",
     "react-countdown-circle-timer": "^3.2.1"
   },
   "peerDependencies": {

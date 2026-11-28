@@ -165,3 +165,91 @@ test('minutes-and-seconds editor rounds stopped time to visible precision', asyn
     }
     await waitForInput('00:00:09.000');
 });
+
+test('forwards input options and change notifications while managing its value', async () => {
+    const ref = React.createRef();
+    const changes = [];
+    await act(async () => root.render(React.createElement(EditableCircleCountdown, {
+        key: 'input-options', ref, initialValue: '0:00:00:10.000',
+        inputProps: {
+            name: 'duration', required: true, noMinutes: true, tabThrough: true,
+            daysDivider: 'd', noMicroseconds: true, onChange: value => changes.push(value),
+            'aria-label': 'Choose time',
+        },
+    })));
+    const input = await waitForInput('0:00:00:10.000');
+    assert.equal(input.getAttribute('name'), 'duration');
+    assert.equal(input.getAttribute('aria-label'), 'Choose time');
+    assert.ok(input.hasAttribute('required'));
+    assert.ok(input.hasAttribute('no-minutes'));
+    assert.ok(input.hasAttribute('tab-through'));
+    assert.equal(input.shadowRoot.querySelector('.bds-d').textContent, 'd');
+    await act(async () => {
+        input.value = '0:00:00:08.000';
+        input.dispatchEvent(new window.Event('change'));
+    });
+    assert.deepEqual(changes, ['0:00:00:08.000']);
+    await waitForInput('0:00:00:08.000');
+    const now = Date.now;
+    try {
+        const start = now();
+        Date.now = () => start;
+        await act(async () => ref.current.start());
+        Date.now = () => start + 1100;
+        await act(async () => ref.current.stop());
+    } finally {
+        Date.now = now;
+    }
+    await waitForInput('0:00:00:07.000');
+});
+
+test('forwards circle appearance and custom render function without hiding the idle editor', async () => {
+    const ref = React.createRef();
+    const renders = [];
+    const updates = [];
+    let completed = 0;
+    await act(async () => root.render(React.createElement(EditableCircleCountdown, {
+        key: 'circle-options', ref, initialValue: '0:00:00:00.100',
+        onComplete: () => { completed++; },
+        circleProps: {
+            size: 220, strokeWidth: 6, trailColor: '#123456', colors: '#abcdef',
+            onUpdate: remainingTime => updates.push(remainingTime),
+            children: props => {
+                renders.push(props);
+                return React.createElement('span', null, `Custom: ${props.remainingTime}`);
+            },
+        },
+    })));
+    await waitForInput('0:00:00:00.100');
+    assert.equal(container.querySelector('svg').getAttribute('width'), '220');
+    assert.equal(container.querySelector('path').getAttribute('stroke'), '#123456');
+    assert.equal(container.querySelectorAll('path')[1].getAttribute('stroke-width'), '6');
+    assert.equal(renders.length, 0);
+    await act(async () => ref.current.start());
+    assert.match(container.textContent, /Custom:/);
+    assert.equal(renders.at(-1).color, '#abcdef');
+    assert.equal(typeof renders.at(-1).elapsedTime, 'number');
+    for (let i = 0; i < 25 && !completed; i++) {
+        await act(async () => { await new Promise(resolve => setTimeout(resolve, 20)); });
+    }
+    assert.equal(completed, 1);
+    assert.ok(updates.includes(0));
+    assert.match(container.textContent, /Custom: 0/);
+    await act(async () => ref.current.edit());
+    assert.doesNotMatch(container.textContent, /Custom:/);
+    assert.notEqual(container.querySelector('input-duration').parentElement.style.display, 'none');
+});
+
+test('top-level input options take precedence and idle disabling prevents starting', async () => {
+    const ref = React.createRef();
+    await act(async () => root.render(React.createElement(EditableCircleCountdown, {
+        key: 'input-precedence', ref, initialValue: '0:00:00:10.000',
+        showDays: false, noMicroseconds: false,
+        inputProps: { showDays: true, noMicroseconds: true, disabled: true },
+    })));
+    const input = await waitForInput('00:00:10.000');
+    assert.equal(input.hasAttribute('show-days'), false);
+    assert.equal(input.hasAttribute('no-microseconds'), false);
+    assert.equal(input.disabled, true);
+    assert.throws(() => ref.current.start(), /disabled/);
+});
